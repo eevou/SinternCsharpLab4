@@ -20,9 +20,9 @@
             Console.WriteLine("Child 3 params Ctor");
         }
 
-        //public new int Sum() // Overriding
-        //{
-        //    return x + y + z;
-        //}
+        public new int Sum() // Overriding
+        {
+            return x + y + z;
+        }
     }
 }

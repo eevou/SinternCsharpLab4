@@ -22,7 +22,7 @@ namespace lab04
         }
         public Rectangle()
         {
-            ul = new Point();//create object in ctor => compostion----------------second form of compostion
+            ul = new Point();//create object in ctor => compostion > الاوبجكت اتعمل مش في سطر التعريف بس اتعمل ف بالتالي عايش جوا الكلاس وفيه علاقه 
             lr = new Point();
             Console.WriteLine("recetangle default ctor");
         }

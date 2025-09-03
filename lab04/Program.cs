@@ -1,55 +1,90 @@
-﻿using System;
+﻿using lab04;
 
-namespace lab04
+namespace taskd4
 {
-    class Program
+    internal class Program
     {
         static void Main(string[] args)
         {
-            // Basic building block
-            Console.WriteLine("\n=== Point  ===");
-            Point p1 = new Point(10, 20);       // Using parameterized constructor
-            Point p2 = new Point();             // Using default constructor
-            p2.X = 30;
-            p2.Y = 40;
+            #region composition 
+            Line l1 = new Line();
+            // point def Ctor
+            //point def Ctor
+            //line def Ctor
+            Console.WriteLine("----------------------");
+            Line l2 = new Line(1, 2, 3, 4);  //  
+            // point def Ctor
+            //point def Ctor
+            //line 4 params Ctor
+            Console.WriteLine("--------------------------");
+            Rectangle r1 = new Rectangle();
+            Rectangle r2 = new Rectangle(1, 2, 3, 4);
 
-            //  Composition with Points
-            Console.WriteLine("\n=== Line ===");
-            Line line1 = new Line(0, 0, 100, 100);      // Using parameterized constructor
-            Line line2 = new Line();                     // Using default constructor
-            line2.Start.X = 50;
-            line2.Start.Y = 50;
-            line2.End.X = 200;
-            line2.End.Y = 200;
 
-            // Composition with Points
-            Console.WriteLine("\n=== Rectangle Demonstrations ===");
-            Rectangle rect1 = new Rectangle(0, 0, 50, 50);    // Using parameterized constructor
-            Rectangle rect2 = new Rectangle();                 // Using default constructor
-            rect2.Ul = new Point(10, 10);
-            rect2.Lr = new Point(60, 60);
+            Console.WriteLine();
+            //point def ctor
+            //point def ctor
+            //recetangle with 4 params
+            Console.WriteLine("-----------------------------------------------------");
 
-            //  Association with Points
-            Console.WriteLine("\n=== Triangle Demonstrations ===");
-            Triangle tri1 = new Triangle();                    // Using default constructor
-            tri1.P1 = new Point(0, 0);
-            tri1.P2 = new Point(0, 30);
-            tri1.P3 = new Point(40, 0);
+            #endregion
+            #region Aggregation 
 
-            Triangle tri2 = new Triangle(                      // Using parameterized constructor
-                new Point(10, 10),
-                new Point(10, 40),
-                new Point(50, 10)
-            );
+            Triangle t1 = new Triangle();
+            ////triangle def Ctor
+            Point pnt1 = new Point();
+            Point pnt2 = new Point();
+            Point pnt3 = new Point();
 
-            //  Parent and Child classes
-            Console.WriteLine("\n=== Inheritance Demonstrations ===");
-            Parent parent = new Parent(5, 10);                // Parent with 2 parameters
-            Child child = new Child(15, 20, 25);              // Child with 3 parameters
+            //build relation
+            Triangle t2 = new Triangle(pnt1, pnt2, pnt3);
 
-            //  sum calculations
-            Console.WriteLine($"Parent Sum: {parent.Sum()}");  // Will sum x + y
-            Console.WriteLine($"Child Sum: {child.Sum()}");    // Will sum x + y (inherited method)
+            #region
+            //point def Ctor
+            //point def Ctor
+            //point def Ctor
+            //triangle 3 params Ctor
+
+            //remove relation
+            //t2.P1 = null;
+            //t2.P2 = null;
+            //t2.P3 = null;
+
+            //bulid relation
+            //t1.P1 = pnt1;
+            //t1.P2 = pnt2;
+            //t1.P3 = pnt3;
+
+            //remove relation
+            //t1.P1 = null;
+            //t1.P2 = null;
+            //t1.P3 = null;
+            #endregion
+
+
+
+            #endregion
+            #region Inheritance 
+            Console.WriteLine("---------------------------------------------");
+            Parent parent = new Parent();
+            Child child = new Child();
+            //parent def Ctor
+            //parent def ctor
+            //child def Ctor
+            Console.WriteLine("----------------------------");
+            Parent p1 = new Parent(9, 6);
+            Child c1 = new Child(9, 3, 2);
+
+
+            //sum calc
+            Console.WriteLine($"Parent Sum: {p1.Sum()}");  // Will sum x + y
+            Console.WriteLine($"Child Sum: {c1.Sum()}");   // Will sum x + y +z
+
+
+
+
+            #endregion
+
 
         }
     }
